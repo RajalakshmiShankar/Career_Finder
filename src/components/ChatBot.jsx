@@ -15,7 +15,8 @@ const ChatBot = () => {
         const userMessage = { role: 'user', content: input, timestamp: new Date() };
         
         try {
-            const response = await axios.post('http://localhost:5002/chat', {
+            const base = (import.meta?.env?.VITE_CHAT_API_URL || import.meta?.env?.VITE_PYTHON_API_URL || 'http://localhost:5002');
+            const response = await axios.post(`${base.replace(/\/$/, '')}/chat`, {
                 message: input,
                 chatHistory: messages
             });
