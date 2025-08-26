@@ -9,6 +9,7 @@ function Group() {
   const [selectedCategory, setSelectedCategory] = useState(null);
   const navigate = useNavigate();
   const { user, isLoading } = useAuth();
+  const [showLoginPrompt, setShowLoginPrompt] = useState(false);
 
   // Map stored groupType to option id used by Ques_res and questions.json
   const groupTypeToOption = (groupType) => {
@@ -45,37 +46,10 @@ function Group() {
         return null;
     }
   };
-  // If not logged in, show login-required card
-  if (!user) {
-    return (
-      <div className="min-h-screen flex flex-col bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50">
-        <Navbar />
-        <main className="flex-grow container mx-auto px-4 pt-28 pb-20">
-          <div className="max-w-xl mx-auto bg-white/90 backdrop-blur-sm border rounded-2xl shadow-xl p-8 animate-fade-in">
-            <h2 className="text-2xl font-bold text-foreground mb-2">Please log in</h2>
-            <p className="text-foreground/70 mb-6">
-              You need to log in to take the assessment. Otherwise, you will lose access to key features like saving progress, personalized results, and history.
-            </p>
-            <div className="flex items-center justify-end gap-3">
-              <button
-                onClick={() => navigate('/test')}
-                className="px-4 py-2 rounded-lg border bg-card hover:bg-muted/40 text-foreground"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={() => navigate('/signin')}
-                className="px-5 py-2 rounded-lg bg-primary text-white shadow hover:shadow-md"
-              >
-                Login
-              </button>
-            </div>
-          </div>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
+  // Initialize prompt visibility once auth loading completes
+  useEffect(() => {
+    if (!isLoading) setShowLoginPrompt(!user);
+  }, [isLoading, user]);
 
   // If user is logged in and has a saved groupType, skip selection and go directly
   useEffect(() => {
@@ -139,6 +113,28 @@ function Group() {
       <Navbar />
       
       <main className="flex-grow container mx-auto px-4 pt-28 pb-20">
+        {showLoginPrompt && (
+          <div className="max-w-xl mx-auto mb-8 bg-white/90 backdrop-blur-sm border rounded-2xl shadow-xl p-6 animate-fade-in">
+            <h2 className="text-xl font-semibold text-foreground mb-1">Please log in</h2>
+            <p className="text-foreground/70 mb-4">
+              Logging in lets you save progress, get personalized results, and view history. You can continue without logging in.
+            </p>
+            <div className="flex items-center justify-end gap-3">
+              <button
+                onClick={() => setShowLoginPrompt(false)}
+                className="px-4 py-2 rounded-lg border bg-card hover:bg-muted/40 text-foreground"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => navigate('/signin')}
+                className="px-5 py-2 rounded-lg bg-primary text-white shadow hover:shadow-md"
+              >
+                Login
+              </button>
+            </div>
+          </div>
+        )}
         <div className="max-w-4xl mx-auto">
           <h1 className="text-3xl font-bold text-center mb-8 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
             Select Your Educational Category

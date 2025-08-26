@@ -51,6 +51,7 @@ function App() {
   const [skillGapError, setSkillGapError] = useState(null);
   const [searchParams] = useSearchParams();
   const { user } = useAuth();
+  const [showLoginPrompt, setShowLoginPrompt] = useState(false);
   const [groupName, setGroupName] = useState(null);
   const [predefinedCount, setPredefinedCount] = useState(0);
   const MAX_AI_QUESTIONS = 10;
@@ -529,43 +530,40 @@ function App() {
 
   const currentQuestion = allQuestions[currentQuestionIndex];
 
-  // If not logged in, show login-required card instead of assessment
-  if (!user) {
-    return (
-      <div className="min-h-screen flex flex-col bg-background">
-        <Navbar />
-        <main className="flex-grow container mx-auto px-4 pt-28 pb-20">
-          <div className="max-w-xl mx-auto bg-card border rounded-2xl shadow-xl p-8 animate-fade-in">
-            <h2 className="text-2xl font-bold text-foreground mb-2">Please log in</h2>
-            <p className="text-foreground/70 mb-6">
-              You need to log in to take the assessment. Otherwise, you will lose access to features like saving progress, personalized results, and history.
-            </p>
-            <div className="flex items-center justify-end gap-3">
-              <button
-                onClick={() => navigate('/')}
-                className="px-4 py-2 rounded-lg border bg-card hover:bg-muted/40 text-foreground"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={() => navigate('/signin')}
-                className="px-5 py-2 rounded-lg bg-primary text-white shadow hover:shadow-md"
-              >
-                Login
-              </button>
-            </div>
-          </div>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
+  // Banner rendered above content when not logged in
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
       <main className="flex-grow container mx-auto px-4 pt-28 pb-20">
         {showLoader && <LoadingSpinner />}
+
+        {showLoginPrompt && (
+          <div className="max-w-xl mx-auto mb-6 bg-card border rounded-2xl shadow p-4">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h3 className="text-lg font-semibold text-foreground">Please log in</h3>
+                <p className="text-sm text-foreground/70">
+                  Logging in lets you save progress, get personalized results, and view history. You can continue without logging in.
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setShowLoginPrompt(false)}
+                  className="px-3 py-1.5 rounded-lg border bg-card hover:bg-muted/40 text-foreground text-sm"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={() => navigate('/signin')}
+                  className="px-4 py-1.5 rounded-lg bg-primary text-white shadow hover:shadow-md text-sm"
+                >
+                  Login
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {error && (
           <div className="bg-destructive/10 border-l-4 border-destructive text-destructive p-4 mb-4 rounded animate-shake">
