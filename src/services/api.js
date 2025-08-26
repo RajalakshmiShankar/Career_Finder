@@ -118,6 +118,11 @@ const api = {
     const response = await axiosInstance.get('/api/test-api');
     return response.data;
   },
+  // Chat (proxied via Express to Flask)
+  chat: async ({ message, chatHistory }) => {
+    const res = await axiosInstance.post('/chat', { message, chatHistory });
+    return res.data; // { status, response }
+  },
   listModels: async () => {
     const response = await axiosInstance.get('/api/list-models');
     return response.data;

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import api from '../services/api';
 import { MessageSquare, X } from 'lucide-react';
 
 const ChatBot = () => {
@@ -15,15 +15,11 @@ const ChatBot = () => {
         const userMessage = { role: 'user', content: input, timestamp: new Date() };
         
         try {
-            const base = (import.meta?.env?.VITE_CHAT_API_URL || import.meta?.env?.VITE_PYTHON_API_URL || 'http://localhost:5002');
-            const response = await axios.post(`${base.replace(/\/$/, '')}/chat`, {
-                message: input,
-                chatHistory: messages
-            });
+            const response = await api.chat({ message: input, chatHistory: messages });
             
             const botMessage = {
                 role: 'assistant',
-                content: response.data.response,
+                content: response.response || response.data?.response || '',
                 timestamp: new Date()
             };
             

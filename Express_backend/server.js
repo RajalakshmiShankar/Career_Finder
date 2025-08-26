@@ -596,6 +596,42 @@ app.get('/user/analysis-results', verifyToken, async (req, res) => {
     }
 });
 
+// ----- Chat Proxy -> Flask -----
+app.post('/chat', async (req, res) => {
+  try {
+    const response = await axios.post(`${PYTHON_API_URL}/chat`, req.body, { timeout: 60000 });
+    return res.json(response.data);
+  } catch (error) {
+    console.error('Chat proxy error:', {
+      message: error.message,
+      code: error.code,
+      response: error.response?.data,
+    });
+    const msg = error.code === 'ECONNREFUSED'
+      ? 'Chat service is unreachable. Ensure the Python backend is deployed and PYTHON_API_URL is set.'
+      : (error.response?.data?.error || error.message || 'Chat proxy failed');
+    return res.status(502).json({ error: msg });
+  }
+});
+
+// Alias for clients using /api prefix
+app.post('/api/chat', async (req, res) => {
+  try {
+    const response = await axios.post(`${PYTHON_API_URL}/chat`, req.body, { timeout: 60000 });
+    return res.json(response.data);
+  } catch (error) {
+    console.error('Chat proxy (alias) error:', {
+      message: error.message,
+      code: error.code,
+      response: error.response?.data,
+    });
+    const msg = error.code === 'ECONNREFUSED'
+      ? 'Chat service is unreachable. Ensure the Python backend is deployed and PYTHON_API_URL is set.'
+      : (error.response?.data?.error || error.message || 'Chat proxy failed');
+    return res.status(502).json({ error: msg });
+  }
+});
+
 // Fetch current user's full analysis results (requires auth)
 app.get('/user/full-analysis-results', verifyToken, async (req, res) => {
     try {
