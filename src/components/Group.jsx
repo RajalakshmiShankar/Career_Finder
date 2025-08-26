@@ -45,6 +45,37 @@ function Group() {
         return null;
     }
   };
+  // If not logged in, show login-required card
+  if (!user) {
+    return (
+      <div className="min-h-screen flex flex-col bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50">
+        <Navbar />
+        <main className="flex-grow container mx-auto px-4 pt-28 pb-20">
+          <div className="max-w-xl mx-auto bg-white/90 backdrop-blur-sm border rounded-2xl shadow-xl p-8 animate-fade-in">
+            <h2 className="text-2xl font-bold text-foreground mb-2">Please log in</h2>
+            <p className="text-foreground/70 mb-6">
+              You need to log in to take the assessment. Otherwise, you will lose access to key features like saving progress, personalized results, and history.
+            </p>
+            <div className="flex items-center justify-end gap-3">
+              <button
+                onClick={() => navigate('/')}
+                className="px-4 py-2 rounded-lg border bg-card hover:bg-muted/40 text-foreground"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => navigate('/signin')}
+                className="px-5 py-2 rounded-lg bg-primary text-white shadow hover:shadow-md"
+              >
+                Login
+              </button>
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   // If user is logged in and has a saved groupType, skip selection and go directly
   useEffect(() => {

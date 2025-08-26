@@ -529,6 +529,38 @@ function App() {
 
   const currentQuestion = allQuestions[currentQuestionIndex];
 
+  // If not logged in, show login-required card instead of assessment
+  if (!user) {
+    return (
+      <div className="min-h-screen flex flex-col bg-background">
+        <Navbar />
+        <main className="flex-grow container mx-auto px-4 pt-28 pb-20">
+          <div className="max-w-xl mx-auto bg-card border rounded-2xl shadow-xl p-8 animate-fade-in">
+            <h2 className="text-2xl font-bold text-foreground mb-2">Please log in</h2>
+            <p className="text-foreground/70 mb-6">
+              You need to log in to take the assessment. Otherwise, you will lose access to features like saving progress, personalized results, and history.
+            </p>
+            <div className="flex items-center justify-end gap-3">
+              <button
+                onClick={() => navigate('/')}
+                className="px-4 py-2 rounded-lg border bg-card hover:bg-muted/40 text-foreground"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={() => navigate('/signin')}
+                className="px-5 py-2 rounded-lg bg-primary text-white shadow hover:shadow-md"
+              >
+                Login
+              </button>
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
