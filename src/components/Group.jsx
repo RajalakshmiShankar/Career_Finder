@@ -58,7 +58,7 @@ function Group() {
             </p>
             <div className="flex items-center justify-end gap-3">
               <button
-                onClick={() => navigate('/')}
+                onClick={() => navigate('/test')}
                 className="px-4 py-2 rounded-lg border bg-card hover:bg-muted/40 text-foreground"
               >
                 Cancel
